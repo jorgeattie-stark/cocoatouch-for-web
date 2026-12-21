@@ -47,10 +47,10 @@ class Tracked extends UIView {
 
 
 
-test("the root tint is a UIColor named after the action token, never a plain object", function() {
+test("the root tint is a UIColor of the system blue, never a plain object", function() {
     var view = root()
     assert.ok(view.tintColor instanceof UIColor)
-    assert.equal(view.tintColor.cgColor, "var(--action-or-selection-color)")
+    assert.equal(view.tintColor.cgColor, "#007AFF")
     assert.equal(isUntouched(view), true)
 })
 
@@ -67,7 +67,7 @@ test("tintColor is inherited through three levels, an own tint stops it, and nul
     middle.tintColor = null
     assert.equal(leaf.tintColor, red)
     top.tintColor = null
-    assert.equal(leaf.tintColor.cgColor, "var(--action-or-selection-color)")
+    assert.equal(leaf.tintColor.cgColor, "#007AFF")
 })
 
 test("a view placed under a tinted view inherits its tint", function() {
