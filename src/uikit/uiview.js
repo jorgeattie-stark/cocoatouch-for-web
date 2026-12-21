@@ -16,9 +16,9 @@ import { required, typed, optional, instance, StringType, Int } from "../utils/r
 
 const colorType = optional(instance(UIColor, "UIColor"))
 
-// What a view with no tint on its chain reads: the page's design token, which
-// the stylesheet already draws icons with, so reading it writes nothing.
-const rootTintColor = new UIColor({named: "action-or-selection-color"})
+// What a view with no tint on its chain reads: Apple's system blue. Reading
+// it writes nothing.
+const rootTintColor = new UIColor({hex: "#007AFF"})
 
 
 export class UIView extends UIResponder {
@@ -353,7 +353,7 @@ export class UIView extends UIResponder {
     // away, and it inherits again.
     /** @param {UIColor|null} color */
     set tintColor(color) {
-        typed(color, "tintColor", colorType, "UIView.tintColor", "Apple's is var tintColor: UIColor!; write view.tintColor = new UIColor({named: \"action-or-selection-color\"}), or null to inherit the superview's.")
+        typed(color, "tintColor", colorType, "UIView.tintColor", "Apple's is var tintColor: UIColor!; write view.tintColor = new UIColor({hex: \"#007AFF\"}), or null to inherit the superview's.")
         this._tintColor = color
         propagateTint(this)
     }
