@@ -270,6 +270,7 @@ tableViewCellForRowAtIndexPath(tableView, indexPath) {
 - `UIDevice.current`: `model`, `systemName` and `userInterfaceIdiom`, a `UIUserInterfaceIdiom` that is `phone`, `pad` or `mac` for a desktop browser, Apple's cases only.
 - `UITapGestureRecognizer({target, action})` with `view.addGestureRecognizer(recognizer)`.
 - Foundation: `RunLoop.main` and `RunLoop.Mode.default` / `.common` (Apple's raw values, `"kCFRunLoopDefaultMode"` and `"kCFRunLoopCommonModes"`), tokens only, for `CADisplayLink.add(to:forMode:)`; `RunLoop.current` is `RunLoop.main`, since a page has one thread, and there is no `run()`, as a page cannot enter or leave a browser's event loop. `DispatchGroup` (`enter`, `leave`, `notify`), `IndexPath({row, section})`, `Locale(identifier)` with date formats and datepicker regional strings.
+- Foundation: `String.range(of:options:)` is on every string once Foundation is imported: `name.range({of: search, options: [NSString.CompareOptions.caseInsensitive, NSString.CompareOptions.diacriticInsensitive]})`. `of` is required; `options` takes the four `NSString.CompareOptions` cases this package has, and `.literal` wins over `.diacriticInsensitive`. Without `.literal` a composed and a decomposed spelling are the same text, and a match starts and ends between characters, so `"a"` is not found inside `"ã"`. An empty search finds nothing. **One deviation from Apple:** Swift answers a `Range<String.Index>?`; here it is an `NSRange` over the string as written (UTF-16 units, what `slice` takes), or `null` for Swift's `nil`. The `range:` and `locale:` labels are not provided.
 
 Views get an `init()` hook that runs when the object is constructed, before any nib is attached.
 
@@ -494,7 +495,7 @@ What this package leaves out or does differently on purpose, in one place (each 
 | Foundation | UIKit | Other |
 |---|---|---|
 | NSObject | UIResponder, UIView, UIViewController | CALayer, CAGradientLayer, CAEmitterLayer, CAEmitterCell, CAEmitterLayerEmitterShape, CMTime, CGPoint, CGSize, CGRect, CGAffineTransform |
-| NotificationCenter, NSNotification, NSString | UIControl, UIButton, UIColorWell, UILabel, UITextField, UITextContentType, UITextPasteItem, UITextView, UISearchTextField | AVPlayer, AVPlayerViewController |
+| NotificationCenter, NSNotification, NSString, String.range(of:options:) | UIControl, UIButton, UIColorWell, UILabel, UITextField, UITextContentType, UITextPasteItem, UITextView, UISearchTextField | AVPlayer, AVPlayerViewController |
 | | UIImageView, UIImage, UIImageRenderingMode, UIColor, UIControlEvent, UIControlState, NSDirectionalRectEdge | |
 | | UIScrollView, UITableView, UITableViewCell, UITableViewScrollPosition, UITableViewRowAnimation, UITableViewCellEditingStyle | |
 | | UIPickerView, UISegmentedControl, UISwitch | |
